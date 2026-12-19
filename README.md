@@ -1,77 +1,68 @@
 # Hi, I'm Parmeshwar 👋
 
-Software Engineer with experience building scalable web applications and exploring AI-powered systems.
+**Staff Software Engineer** — Frontend Architecture (`React` / `Next.js` / `TypeScript`) • Backend Systems (`Rust` / `Axum`) • `Solana` 
 
-I’m currently focused on building applications using large language models, retrieval systems, and AI agents.
+12+ years building production web applications and micro-frontend architectures, now building reliable backend services in Rust and full-stack payment infrastructure on Solana.
 
 ---
 
 ## About Me
- 
-AI systems engineer building LLM-powered applications, RAG pipelines, and multi-agent automation tools. 
-I focus on designing intelligent systems that combine large language models, vector retrieval, and event-driven workflows to solve real-world problems.
 
-Currently building projects around AI debugging assistants, knowledge retrieval 
-systems, and agent-based research tools.
+- **Frontend Engineering:** Designing fast, maintainable React, Next.js, and TypeScript applications with a focus on micro-frontends, offline-first architectures, and browser-native APIs.
+- **Rust Backend Systems:** Building production-style services with Axum, Tokio, SQLx, and PostgreSQL—focused on explicit error handling, transactional integrity, concurrency safety, and observability.
+- **Solana Development:** Working across the full Solana payment lifecycle—pairing on-chain Anchor programs with finality-aware off-chain Rust indexers and settlement bridges.
+- **Building in Public:** Sharing practical notes on Rust ownership, lifetimes, Node.js runtime internals, and backend architecture on [LinkedIn](https://www.linkedin.com/in/parmeshwarmr).
 
 ---
 
-## Areas of Interest
+## Focus & Architecture
 
-• AI Applications  
-• LLM Engineering  
-• Automation Platforms  
-• Developer Tools  
+```text
+[ React / Next.js UI ] ──(HTTP / SSE)──> [ rust-ledger-engine (Axum + PostgreSQL) ]
+                                                        ▲
+                                                        │  idempotent transfers
+[ Anchor Escrow Vault ] ──(Finalized)──> [ Settlement Bridge (Rust / Tokio) ]
+```
 
 ---
 
 ## Tech Stack
 
-**Languages**
-
-Python • JavaScript • TypeScript  
-
-**Frontend**
-
-React • Next.js  
-
-**AI / LLM**
-
-OpenAI APIs • LangGraph • CrewAI  
-
-**Architecture**
-
-RAG Systems • Event-Driven Architecture • Microservices  
+- **Languages:** TypeScript • JavaScript • Rust • SQL
+- **Frontend:** React • Next.js • Tailwind CSS • Micro-Frontends • Web Workers • Web Crypto API
+- **Backend (Rust):** Axum • Tokio • SQLx • Serde • Tower / `tower-http` • Tracing
+- **Solana:** Anchor • SPL / Token-2022 • LiteSVM • On-Chain Programs & Off-Chain Indexing
+- **Data & Tooling:** PostgreSQL • SQLite • Docker • Server-Sent Events (SSE) • GitHub Actions
 
 ---
 
-## Projects
-
-Currently building systems such as:
-
 ## Featured Projects
 
-🔹 AI Debugging Assistant  
-AI system that analyzes application errors, identifies root causes,
-and suggests possible fixes using LLM reasoning and workflow automation.
+### 🔹 [`rust-ledger-engine`](https://github.com/parmeshdev/rust-ledger-engine) *(In Progress)*
+Double-entry ledger, idempotent transfer API, and transactional outbox webhook engine built with **Rust, Axum, Tokio, and PostgreSQL (`sqlx`)**.
+- Append-only debit/credit accounting with exact integer minor-unit math (`BIGINT`)
+- Deadlock-free concurrent transfers using sorted-ID `SELECT ... FOR UPDATE` row locking
+- `Idempotency-Key` enforcement to prevent duplicate charges on retries
+- Background outbox worker delivering HMAC-signed webhooks with backoff retries and DLQ replay
+- Live event streaming via Server-Sent Events (SSE)
 
-🔹 RAG Knowledge Assistant  
-Document search assistant powered by vector embeddings and retrieval pipelines.
+### 🔹 [`solana-settlement-engine`](https://github.com/parmeshdev/solana-settlement-engine) *(Up Next)*
+End-to-end Solana payment settlement combining an **on-chain Anchor escrow vault** with a finality-aware **Rust/Axum off-chain bridge**.
+- On-chain PDA escrow vault supporting deposits, releases, and refunds with `transfer_checked` and `emit_cpi!` events
+- Finality-aware off-chain watcher forwarding verified settlements into `rust-ledger-engine` via idempotent transfers
+- In-process Rust integration tests using LiteSVM
 
-🔹 Multi-Agent Research System  
-Autonomous research system where multiple AI agents collaborate to gather,
-analyze and summarize information.
+---
 
-🔹 AI Meeting Minutes Generator  
-AI system that converts meeting audio into structured summaries,
-extracting key discussion points and action items.
+## Currently
 
-🔹 AI Customer Support Agent  
-AI-powered support assistant that retrieves knowledge base information
-and answers user queries using LLM reasoning.
- 
+- Building **Phase 1** of `rust-ledger-engine` (PostgreSQL schema, Axum routes, atomic transfers, and concurrency tests)
+- Writing technical breakdowns on Rust and backend systems on [LinkedIn](https://www.linkedin.com/in/parmeshwarmr)
+- Open to connecting with teams building across **Frontend, Rust backend, and Solana**
+
 ---
 
 ## 📫 Connect With Me
 
-LinkedIn: www.linkedin.com/in/parmeshwarmr
+- **LinkedIn:** [linkedin.com/in/parmeshwarmr](https://www.linkedin.com/in/parmeshwarmr)
+- **GitHub:** [github.com/parmeshdev](https://github.com/parmeshdev)
